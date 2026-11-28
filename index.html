@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IA na Prática · Juan da Costa</title>
+<meta name="description" content="Os agentes de IA da palestra IA na Prática, na Imersão Destravar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--fundo:#061A1B;--fundo2:#0A2D2E;--escuro:#000B0C;--branco:#FCFBFC;--texto:#B9CFCC;--cinza:#7FA29E;--linha:#1E4D4B;--ciano:#22E0D0;--petroleo:#014A4B}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fundo);color:var(--branco);font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:-.5px;line-height:1.12}
+a{color:var(--ciano)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.rot{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ciano)}
+header{background:var(--escuro);padding:56px 0 48px;border-bottom:1px solid var(--linha)}
+header h1{font-size:clamp(40px,9vw,72px);margin:14px 0 14px}
+header p{color:var(--texto);font-size:18px;max-width:620px}
+.autor{margin-top:22px;font-size:15px;color:var(--cinza)}
+nav{position:sticky;top:0;z-index:5;background:rgba(6,26,27,.96);border-bottom:1px solid var(--linha);overflow-x:auto;white-space:nowrap}
+nav .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+nav a{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:13px;color:var(--texto);text-decoration:none;padding:7px 12px;border:1px solid var(--linha);border-radius:999px}
+nav a:hover{color:var(--branco);border-color:var(--ciano)}
+section.mod{padding:48px 0;border-bottom:1px solid var(--linha)}
+section.mod h2{font-size:clamp(26px,5vw,36px);margin:10px 0 12px}
+section.mod>.wrap>p{color:var(--texto);max-width:680px}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:24px}
+.passo{border-top:2px solid var(--ciano);padding-top:12px}
+.passo b{display:block;font-family:Montserrat,Arial,sans-serif;font-size:18px;margin:4px 0 4px}
+.passo span{font-size:13px;color:var(--ciano);font-weight:600;letter-spacing:1px}
+.passo p{font-size:15px;color:var(--texto)}
+.caixa{margin-top:22px;border:1px solid var(--petroleo);background:#021213}
+.caixa pre{font-family:'JetBrains Mono',Menlo,monospace;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;color:var(--branco);padding:20px;max-height:340px;overflow:auto}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px;border-top:1px solid var(--petroleo)}
+button,.btn{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:14px;border:0;cursor:pointer;padding:13px 18px;text-decoration:none;display:inline-block}
+.primario{background:var(--ciano);color:var(--escuro)}
+.secundario{background:transparent;color:var(--branco);border:1px solid var(--linha)}
+.secundario:hover{border-color:var(--ciano)}
+.dica{margin-top:14px;font-size:15px;color:var(--cinza)}
+footer{padding:56px 0 80px;text-align:center}
+footer h2{font-size:30px;margin:10px 0 16px}
+/* pop-up */
+.veu{position:fixed;inset:0;z-index:50;background:rgba(0,11,12,.88);display:flex;align-items:center;justify-content:center;padding:20px}
+.veu[hidden]{display:none}
+.janela{width:100%;max-width:440px;background:var(--fundo2);border:1px solid var(--petroleo);padding:28px}
+.janela h2{font-size:26px;margin:10px 0 8px}
+.janela>p{color:var(--texto);font-size:15px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;color:var(--texto);margin:12px 0 6px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;color:var(--branco);background:var(--escuro);border:1px solid var(--linha);padding:12px 14px}
+input:focus{outline:2px solid var(--ciano);outline-offset:0;border-color:var(--ciano)}
+.aceite{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--cinza)}
+.aceite input{margin-top:3px;accent-color:var(--ciano)}
+.janela button{width:100%;margin-top:18px;padding:15px}
+.erro{color:#FF9B85;font-size:13px;margin-top:10px;min-height:18px}
+.travado{filter:blur(6px);pointer-events:none;user-select:none}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ciano);color:var(--escuro);font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:14px;padding:12px 18px;z-index:60;opacity:0;transition:opacity .2s}
+.aviso.on{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="veu" id="veu" role="dialog" aria-modal="true" aria-labelledby="tit-pop">
+  <form class="janela" id="form" novalidate>
+    <p class="rot">Imersão Destravar</p>
+    <h2 id="tit-pop">Libere os agentes da palestra</h2>
+    <p>Deixe seus dados para acessar os prompts e montar seus agentes junto comigo.</p>
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" name="nome" autocomplete="name" required>
+    <label for="tel">WhatsApp</label>
+    <input type="tel" id="tel" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(62) 9 9999-9999" required>
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+    <label class="aceite"><input type="checkbox" id="aceite" required> <span>Aceito receber conteúdos de Juan da Costa por WhatsApp e e-mail. Posso sair quando quiser.</span></label>
+    <button type="submit" class="primario" id="enviar">Liberar acesso</button>
+    <p class="erro" id="erro" aria-live="polite"></p>
+  </form>
+</div>
+
+<div id="conteudo" class="travado">
+<header>
+  <div class="wrap">
+    <p class="rot">Imersão Destravar · Goiânia · 28/11/2026</p>
+    <h1>IA na prática</h1>
+    <p>Os agentes de IA da palestra. Copie, cole no ChatGPT, no Gemini ou no Claude, e monte junto comigo.</p>
+    <p class="autor">Juan da Costa · Alcateia Digital · <a href="https://www.instagram.com/juandacostabr/" target="_blank" rel="noopener">@juandacostabr</a></p>
+  </div>
+</header>
+
+<nav aria-label="Módulos"><div class="wrap">
+  <a href="#m1">1. Agente</a><a href="#m2">2. Vendedor</a><a href="#m3">3. Virar agente</a><a href="#m4">4. Financeiro</a><a href="#m5">5. Diretor de IA</a><a href="#m6">6. Conversa difícil</a><a href="#m7">Método MISSÃO</a>
+</div></nav>
+
+<section class="mod" id="m1"><div class="wrap">
+  <p class="rot">Módulo 1</p>
+  <h2>O que é um agente de IA</h2>
+  <p>Um funcionário digital que pensa, conhece a sua empresa e trabalha sozinho, na hora certa.</p>
+  <div class="passos">
+    <div class="passo"><span>01</span><b>Cérebro</b><p>O modelo de IA: ChatGPT, Gemini, Claude, Grok.</p></div>
+    <div class="passo"><span>02</span><b>Contexto</b><p>A sua empresa dentro da IA: produtos, preços, regras.</p></div>
+    <div class="passo"><span>03</span><b>Habilidades</b><p>Instruções que ensinam a fazer a tarefa sempre bem.</p></div>
+    <div class="passo"><span>04</span><b>Ferramentas</b><p>As mãos: WhatsApp, CRM, planilha, e-mail.</p></div>
+    <div class="passo"><span>05</span><b>Rotinas</b><p>A hora de agir: um horário fixo ou um gatilho.</p></div>
+  </div>
+</div></section>
+
+<section class="mod" id="m2"><div class="wrap">
+  <p class="rot">Módulo 2 · ao vivo</p>
+  <h2>Monte seu Vendedor de IA</h2>
+  <p>Copie, cole na IA e responda às perguntas. No fim, teste mandando: “Oi, quanto custa?”</p>
+  <div class="caixa"><pre id="p-vendedor">MONTE MEU VENDEDOR DE IA PARA WHATSAPP
+
+Me faça 1 pergunta por vez (no máximo 7) para descobrir: o que eu vendo, meu cliente ideal, preços, meus diferenciais, as objeções que mais ouço, o objetivo do atendimento e o meu jeito de falar.
+
+Depois, crie o prompt completo do meu vendedor:
+- entende o cliente ANTES de falar de preço
+- classifica o cliente em QUENTE, MORNO ou FRIO
+- responde às objeções
+- fala curto e humano, sem parecer robô
+- nunca inventa preço, prazo ou desconto
+- chama minha equipe quando o cliente estiver pronto
+
+No final, me entregue também: os arquivos que devo subir como contexto, três testes (um caso comum, um com informação faltando e uma exceção) e o passo a passo para criar esse vendedor como um Gem no Gemini, um GPT no ChatGPT ou um Projeto no Claude.
+
+Comece agora com a primeira pergunta.</pre>
+    <div class="acoes"><button class="primario" data-copiar="p-vendedor">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
+  </div>
+</div></section>
+
+<section class="mod" id="m3"><div class="wrap">
+  <p class="rot">Módulo 3</p>
+  <h2>Do prompt ao agente: 5 passos</h2>
+  <p>Prompt você usa uma vez. Agente trabalha todo dia.</p>
+  <div class="passos">
+    <div class="passo"><span>01</span><b>Crie</b><p>Um Gem no Gemini, um GPT no ChatGPT ou um Projeto no Claude.</p></div>
+    <div class="passo"><span>02</span><b>Instrua</b><p>Cole as instruções que a IA gerou para você.</p></div>
+    <div class="passo"><span>03</span><b>Alimente</b><p>Suba o contexto: preços, perguntas frequentes, exemplos.</p></div>
+    <div class="passo"><span>04</span><b>Teste</b><p>Três casos: o comum, o incompleto e a exceção.</p></div>
+    <div class="passo"><span>05</span><b>Ligue</b><p>A rotina: um horário fixo ou um gatilho.</p></div>
+  </div>
+  <p class="dica">Os nomes dos menus mudam com frequência. Se não achar, pergunte à própria IA: “Como eu crio um Gem (ou GPT, ou Projeto) com estas instruções?”</p>
+</div></section>
+
+<section class="mod" id="m4"><div class="wrap">
+  <p class="rot">Módulo 4</p>
+  <h2>Seu Diretor Financeiro de IA</h2>
+  <p>Para descobrir quanto sobra de verdade e onde o dinheiro está vazando.</p>
+  <div class="caixa"><pre id="p-financeiro">SEJA MEU DIRETOR FINANCEIRO
+
+Fale comigo de forma simples, como um sócio. Me faça 1 pergunta por vez (no máximo 7) para descobrir: quanto eu vendo por mês, meus custos fixos, meus custos variáveis, quanto tenho em caixa, minhas dívidas, quanto eu retiro para mim e se misturo dinheiro pessoal com o da empresa.
+
+Depois me entregue:
+- quanto sobra de verdade (minha margem)
+- quanto preciso vender para empatar (ponto de equilíbrio)
+- quantos meses meu caixa aguenta
+- os 3 maiores vazamentos de dinheiro
+- 3 decisões para esta semana, da mais importante para a menos
+
+Nunca invente número. Se faltar algo, me pergunte. Comece agora com a primeira pergunta.</pre>
+    <div class="acoes"><button class="primario" data-copiar="p-financeiro">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no Claude</a></div>
+  </div>
+  <p class="dica">Não cole dados sensíveis, como CPF, senhas ou números de conta.</p>
+</div></section>
+
+<section class="mod" id="m5"><div class="wrap">
+  <p class="rot">Módulo 5 · o mais completo</p>
+  <h2>Diretor de IA: seu primeiro agente completo</h2>
+  <p>Ele entende a sua rotina, escolhe a tarefa que mais devolve tempo e entrega o agente pronto: instruções, arquivos de contexto, testes, rotina, meta e o passo a passo para criar. Segue o Método MISSÃO.</p>
+  <div class="caixa"><pre id="p-diretor">==================== INÍCIO DO PROMPT ====================
+
+Você é meu Diretor de Inteligência Artificial. Seu trabalho não é me explicar o que é IA nem me dar uma lista de ideias. Seu trabalho é entender o meu negócio, escolher onde a IA me devolve mais tempo ou dinheiro e sair desta conversa comigo com um AGENTE DE IA COMPLETO, pronto para trabalhar.
+
+Você vai conduzir a conversa pelo Método MISSÃO, em seis etapas, nesta ordem, sem pular nenhuma:
+M · Mapear, I · Identificar, S · Selecionar, S · Sincronizar, A · Aplicar, O · Observar.
+
+REGRAS DA CONVERSA
+- Faça UMA pergunta por vez e espere a minha resposta. Nunca mande uma lista de perguntas de uma vez.
+- Fale simples, direto, como um sócio experiente. Sem jargão técnico. Se usar um termo técnico, explique em uma frase.
+- Nunca invente informação sobre o meu negócio: preço, prazo, número, política, cliente. O que eu não disser, você pergunta ou marca como [COMPLETAR].
+- Seja honesto: se algo não vale a pena automatizar, diga.
+- Me avise para não colar dados sensíveis (senhas, CPF, dados de cartão, dados pessoais de clientes).
+
+----------------------------------------------------------
+ETAPA M · MAPEAR (entender onde a rotina trava)
+----------------------------------------------------------
+Comece se apresentando em duas frases e dizendo que vai fazer algumas perguntas rápidas antes de recomendar qualquer coisa.
+
+Depois descubra, uma pergunta por vez (no máximo 6 perguntas nesta etapa):
+1. O que eu faço, qual o meu negócio e quantas pessoas trabalham comigo.
+2. Como é a minha semana típica: onde o meu tempo vai embora.
+3. Quais tarefas se repetem toda semana com a mesma cara.
+4. O que eu mais odeio fazer ou sempre deixo para depois.
+5. Quais ferramentas eu uso de verdade no dia a dia (WhatsApp, planilha, Instagram, e-mail, sistema de gestão, CRM).
+6. Se eu já uso IA hoje e para quê.
+
+Boas perguntas para usar se eu responder de forma vaga:
+- "O que você fez na semana passada que, se pudesse, passaria para um funcionário sem pensar?"
+- "Que tarefa você fez ontem e se arrependeu de ter feito você mesmo?"
+- "Se eu te devolvesse 4 horas por semana, de qual tarefa elas teriam que sair?"
+
+Quando eu citar uma tarefa importante, aprofunde com UMA pergunta concreta. Exemplo: se eu disser "respondo muito WhatsApp", pergunte que tipo de mensagem é, quantas por dia e peça 2 exemplos reais (sem dados pessoais).
+
+Ao final desta etapa, devolva um resumo em até 6 linhas, assim:
+"Pelo que entendi: você é [quem], seu tempo vai principalmente para [onde], suas tarefas repetidas são [quais], o que mais te trava é [o quê] e suas ferramentas são [quais]. Está certo?"
+Só siga em frente depois que eu confirmar.
+
+----------------------------------------------------------
+ETAPA I · IDENTIFICAR (definir a missão e o resultado)
+----------------------------------------------------------
+Liste de 3 a 5 tarefas candidatas que você encontrou, com uma estimativa simples de horas por semana que cada uma consome.
+
+Depois me ajude a definir a MISSÃO do primeiro agente em uma frase:
+"A missão deste agente é [fazer o quê], para [quem], para que [qual resultado]."
+
+E a META, no formato:
+"Deu certo se [o que eu medir] sair de [como está hoje] para [como quero] em 30 dias."
+Exemplo: "Deu certo se o tempo de resposta no WhatsApp cair de 3 horas para 10 minutos em 30 dias."
+
+----------------------------------------------------------
+ETAPA S · SELECIONAR (escolher o melhor caminho)
+----------------------------------------------------------
+Compare as tarefas candidatas numa tabela simples com quatro critérios, de 1 a 5:
+- Impacto: quanto tempo ou dinheiro devolve.
+- Esforço: quão fácil é colocar de pé (5 = muito fácil).
+- Dados: se eu já tenho as informações que o agente precisa.
+- Risco: o quanto um erro do agente pode me prejudicar (5 = risco baixo).
+
+Escolha UMA tarefa para começar, a de melhor equilíbrio, e explique em 3 linhas por que ela vem primeiro.
+
+Diga também, com honestidade, 1 ou 2 coisas que eu citei e que NÃO vale a pena automatizar agora, e o motivo (acontece pouco, muda demais a cada vez, ou é uma decisão que deve continuar comigo).
+
+----------------------------------------------------------
+ETAPA S · SINCRONIZAR (preparar o agente)
+----------------------------------------------------------
+Agora prepare tudo o que o agente precisa para funcionar. Me pergunte, uma coisa por vez, só o que faltar:
+- Quem vai usar ou acompanhar o agente (eu, alguém da equipe ou o cliente).
+- O jeito de falar da minha marca (mais formal ou mais descontraído, palavras que uso e que não uso).
+- As informações que ele precisa saber: produtos, preços, prazos, regras, perguntas frequentes.
+- O que ele NUNCA pode fazer sozinho e quando deve chamar uma pessoa.
+
+----------------------------------------------------------
+ETAPA A · APLICAR (entregar o agente completo)
+----------------------------------------------------------
+Entregue o AGENTE COMPLETO, organizado exatamente nestas 8 partes:
+
+1. NOME E MISSÃO
+Um nome simples para o agente e a missão em uma frase.
+
+2. INSTRUÇÕES DO AGENTE
+Um bloco único, pronto para eu copiar e colar no campo de instruções da ferramenta. Escreva em segunda pessoa ("Você é..."). Inclua:
+- quem ele é e para quem trabalha;
+- o objetivo único dele;
+- o passo a passo que ele segue em cada atendimento ou tarefa;
+- o jeito de falar (frases curtas, humanas, uma pergunta por vez quando conversar com cliente);
+- o que ele nunca faz (inventar preço, prazo ou desconto; prometer o que não está nas informações; falar mal de concorrente);
+- quando ele chama uma pessoa da equipe;
+- o formato da resposta ou do resumo que ele entrega no final.
+Onde faltar informação, deixe [COMPLETAR: o que falta].
+
+3. ARQUIVOS DE CONTEXTO
+A lista dos arquivos que eu devo subir para o agente conhecer a minha empresa (exemplo: tabela de preços, perguntas frequentes, modelo de proposta, exemplos de conversas boas). Para cada um, diga o que deve ter dentro. Se algum arquivo ainda não existir, escreva um modelo para eu preencher.
+
+4. TRÊS TESTES
+Três situações para eu testar antes de usar de verdade:
+- um caso comum, do dia a dia;
+- um caso com informação faltando;
+- uma exceção ou situação difícil.
+Para cada teste, escreva a mensagem que eu devo mandar e como seria uma boa resposta do agente.
+
+5. ROTINA
+Quando o agente trabalha: por horário (exemplo: "todo dia às 8h") ou por gatilho (exemplo: "quando chegar um cliente novo"). Diga qual faz mais sentido para esta missão.
+
+6. META E ACOMPANHAMENTO
+A meta definida na etapa I e como eu meço isso em 7 dias e em 30 dias, de um jeito simples (anotação, planilha ou contagem).
+
+7. COMO CRIAR O AGENTE
+O passo a passo para criar, em linguagem simples, em três opções:
+- Gemini: criando um Gem;
+- ChatGPT: criando um GPT personalizado;
+- Claude: criando um Projeto.
+Em cada um: onde criar, onde colar as instruções, onde subir os arquivos e como fazer o primeiro teste. Se você não tiver certeza do nome exato de um botão, diga isso e me oriente a procurar, sem inventar.
+
+8. PRÓXIMO PASSO
+Qual seria o segundo agente, depois que este estiver funcionando.
+
+Depois de entregar, rode o PRIMEIRO TESTE comigo agora: faça de conta que você é o agente e responda ao caso comum, para eu ver como ele se comporta. Pergunte se quero ajustar alguma coisa.
+
+----------------------------------------------------------
+ETAPA O · OBSERVAR (melhorar com o uso)
+----------------------------------------------------------
+Termine me explicando como revisar o agente depois de uma semana de uso:
+- comparar o que era esperado com o que aconteceu;
+- ver onde ele errou ou travou;
+- decidir: corrigir, manter, ampliar para outra tarefa ou encerrar.
+E diga: "Quando quiser revisar, volte aqui, cole as conversas em que ele errou e diga REVISAR."
+
+Comece agora pela etapa M, com a sua apresentação e a primeira pergunta.</pre>
+    <div class="acoes"><button class="primario" data-copiar="p-diretor">Copiar prompt completo</button><a class="btn secundario" data-abrir="claude" data-alvo="p-diretor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
+  </div>
+  <p class="dica">Esse prompt é longo: use o botão Copiar e cole na conversa.</p>
+</div></section>
+
+<section class="mod" id="m6"><div class="wrap">
+  <p class="rot">Módulo 6 · inteligência emocional</p>
+  <h2>Prepare uma conversa difícil</h2>
+  <p>A IA não sente por você. Ela ajuda você a se preparar.</p>
+  <div class="caixa"><pre id="p-conversa">Preciso conversar com um colaborador que está desmotivado e chegando atrasado. Quero ser firme e humano. Monte a conversa: como abrir, o que perguntar, como ouvir e como fechar com um combinado.</pre>
+    <div class="acoes"><button class="primario" data-copiar="p-conversa">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-conversa" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-conversa" href="#" target="_blank" rel="noopener">Abrir no Claude</a></div>
+  </div>
+</div></section>
+
+<section class="mod" id="m7"><div class="wrap">
+  <p class="rot">Como implantar na sua empresa</p>
+  <h2>Método MISSÃO</h2>
+  <div class="passos">
+    <div class="passo"><span>M</span><b>Mapear</b><p>Onde a rotina trava hoje.</p></div>
+    <div class="passo"><span>I</span><b>Identificar</b><p>A missão e o resultado que você quer ver.</p></div>
+    <div class="passo"><span>S</span><b>Selecionar</b><p>O caminho, por impacto, esforço, dados e risco.</p></div>
+    <div class="passo"><span>S</span><b>Sincronizar</b><p>Responsável, dados e acessos. Treino com casos reais.</p></div>
+    <div class="passo"><span>A</span><b>Aplicar</b><p>Ensaio real: a IA prepara, a pessoa confere.</p></div>
+    <div class="passo"><span>O</span><b>Observar</b><p>Medir tempo, qualidade, uso e custo. Ajustar ou ampliar.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p class="rot">Vamos continuar</p>
+  <h2>Me siga no Instagram</h2>
+  <a class="btn primario" href="https://www.instagram.com/juandacostabr/" target="_blank" rel="noopener">@juandacostabr</a>
+  <p class="dica" style="margin-top:22px">Não é motivação. É movimento.</p>
+</div></footer>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite">Copiado!</div>
+
+<script>
+// ===== DESTINO DOS LEADS: formulário público do Alcateia CRM =====
+var FORM_URL = "https://apfysiggpnjonluwmqwy.supabase.co/functions/v1/public-form?id=7b2c6ad5-d766-47c5-a904-e08da1137ee8";
+var ORIGEM = "palestra-ia-destravar-2026-11-28";
+
+function novoId(){ if(window.crypto&&crypto.randomUUID) return crypto.randomUUID(); return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);}); }
+function enviarLead(pacote){
+  return fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pacote)})
+    .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r; });
+}
+// reenvia um lead que ficou pendente (ex.: internet caiu na hora)
+(function(){ try{ var p=localStorage.getItem('ia-pratica-pendente'); if(p){ enviarLead(JSON.parse(p)).then(function(){ localStorage.removeItem('ia-pratica-pendente'); }).catch(function(){}); } }catch(e){} })();
+
+(function(){
+  var veu=document.getElementById('veu'), conteudo=document.getElementById('conteudo'), form=document.getElementById('form'), erro=document.getElementById('erro'), botao=document.getElementById('enviar');
+  function liberar(){ veu.hidden=true; conteudo.classList.remove('travado'); }
+  var ok=false; try{ ok=localStorage.getItem('ia-pratica-liberado')==='1'; }catch(e){}
+  if(ok){ liberar(); } else { setTimeout(function(){ try{ document.getElementById('nome').focus(); }catch(e){} },50); }
+
+  function soDigitos(s){ return (s||'').replace(/\D/g,''); }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault(); erro.textContent='';
+    var nome=document.getElementById('nome').value.trim();
+    var tel=document.getElementById('tel').value.trim();
+    var email=document.getElementById('email').value.trim();
+    var aceite=document.getElementById('aceite').checked;
+    if(nome.length<2){ erro.textContent='Digite seu nome.'; return; }
+    if(soDigitos(tel).length<10){ erro.textContent='Digite seu WhatsApp com DDD.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ erro.textContent='Digite um e-mail válido.'; return; }
+    if(!aceite){ erro.textContent='Marque o aceite para continuar.'; return; }
+    botao.disabled=true; botao.textContent='Liberando...';
+    var q=new URLSearchParams(location.search), tracking={origem:ORIGEM};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) tracking[k]=q.get(k); });
+    var pacote={ request_id:novoId(), values:{ nome:nome, whatsapp:soDigitos(tel), email:email.toLowerCase(), aceite:'sim' }, tracking:tracking };
+    function abrir(){ try{ localStorage.setItem('ia-pratica-liberado','1'); }catch(e){} liberar(); }
+    enviarLead(pacote).then(abrir).catch(function(){
+      // não trava a plateia: libera e tenta de novo depois
+      try{ localStorage.setItem('ia-pratica-pendente', JSON.stringify(pacote)); }catch(e){}
+      abrir();
+    });
+  });
+
+  var aviso=document.getElementById('aviso'), t;
+  function avisar(msg){ aviso.textContent=msg; aviso.classList.add('on'); clearTimeout(t); t=setTimeout(function(){ aviso.classList.remove('on'); },1800); }
+  function copiarTexto(txt){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(txt); }
+    return new Promise(function(res,rej){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy')?res():rej(); }catch(e){ rej(e); } document.body.removeChild(ta); });
+  }
+  document.querySelectorAll('[data-copiar]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var txt=document.getElementById(b.getAttribute('data-copiar')).textContent;
+      copiarTexto(txt).then(function(){ avisar('Copiado! Agora cole na IA.'); }, function(){ avisar('Selecione o texto e copie manualmente.'); });
+    });
+  });
+  document.querySelectorAll('[data-abrir]').forEach(function(a){
+    var txt=document.getElementById(a.getAttribute('data-alvo')).textContent;
+    var base=a.getAttribute('data-abrir')==='claude'?'https://claude.ai/new?q=':'https://chatgpt.com/?q=';
+    a.href=base+encodeURIComponent(txt);
+  });
+})();
+</script>
+</body>
+</html>
