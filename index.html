@@ -71,9 +71,9 @@ input:focus{outline:2px solid var(--ciano);outline-offset:0;border-color:var(--c
     <input type="text" id="nome" name="nome" autocomplete="name" required>
     <label for="tel">WhatsApp</label>
     <input type="tel" id="tel" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(62) 9 9999-9999" required>
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
-    <label class="aceite"><input type="checkbox" id="aceite" required> <span>Aceito receber conteúdos de Juan da Costa por WhatsApp e e-mail. Posso sair quando quiser.</span></label>
+    <label for="instagram">Instagram</label>
+    <input type="text" id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@seuinstagram" required>
+    <label class="aceite"><input type="checkbox" id="aceite" required> <span>Aceito receber conteúdos de Juan da Costa por WhatsApp e Instagram. Posso sair quando quiser.</span></label>
     <button type="submit" class="primario" id="enviar">Liberar acesso</button>
     <p class="erro" id="erro" aria-live="polite"></p>
   </form>
@@ -358,16 +358,16 @@ function enviarLead(pacote){
     ev.preventDefault(); erro.textContent='';
     var nome=document.getElementById('nome').value.trim();
     var tel=document.getElementById('tel').value.trim();
-    var email=document.getElementById('email').value.trim();
+    var insta=document.getElementById('instagram').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?#].*$/,'').replace(/^@+/,'');
     var aceite=document.getElementById('aceite').checked;
     if(nome.length<2){ erro.textContent='Digite seu nome.'; return; }
     if(soDigitos(tel).length<10){ erro.textContent='Digite seu WhatsApp com DDD.'; return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ erro.textContent='Digite um e-mail válido.'; return; }
+    if(!/^[A-Za-z0-9._]{2,30}$/.test(insta)){ erro.textContent='Digite seu Instagram, por exemplo @seuperfil.'; return; }
     if(!aceite){ erro.textContent='Marque o aceite para continuar.'; return; }
     botao.disabled=true; botao.textContent='Liberando...';
     var q=new URLSearchParams(location.search), tracking={origem:ORIGEM};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) tracking[k]=q.get(k); });
-    var pacote={ request_id:novoId(), values:{ nome:nome, whatsapp:soDigitos(tel), email:email.toLowerCase(), aceite:'sim' }, tracking:tracking };
+    var pacote={ request_id:novoId(), values:{ nome:nome, whatsapp:soDigitos(tel), instagram:'@'+insta.toLowerCase(), aceite:'sim' }, tracking:tracking };
     function abrir(){ try{ localStorage.setItem('ia-pratica-liberado','1'); }catch(e){} liberar(); }
     enviarLead(pacote).then(abrir).catch(function(){
       // não trava a plateia: libera e tenta de novo depois
