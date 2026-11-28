@@ -56,6 +56,20 @@ input:focus{outline:2px solid var(--ciano);outline-offset:0;border-color:var(--c
 .janela button{width:100%;margin-top:18px;padding:15px}
 .erro{color:#FF9B85;font-size:13px;margin-top:10px;min-height:18px}
 .travado{filter:blur(6px);pointer-events:none;user-select:none}
+/* tudo centralizado */
+header,section.mod,footer{text-align:center}
+header p,section.mod>.wrap>p{margin-left:auto;margin-right:auto}
+nav .wrap{justify-content:center;flex-wrap:wrap}
+nav{white-space:normal}
+.passos{justify-items:center}
+.passo{width:100%;text-align:center}
+.caixa pre{text-align:left}
+.acoes{justify-content:center}
+.dica{text-align:center}
+@media (min-width:700px){ #m7 .passos{grid-template-columns:repeat(3,1fr)} }
+.janela{text-align:center}
+.janela label{text-align:left}
+.janela .aceite{text-align:left}
 .aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ciano);color:var(--escuro);font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:14px;padding:12px 18px;z-index:60;opacity:0;transition:opacity .2s}
 .aviso.on{opacity:1}
 </style>
