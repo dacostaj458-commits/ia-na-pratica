@@ -97,14 +97,13 @@ input::placeholder{color:var(--secundario)}
 .marca{color:var(--carvao);font:800 18px Arial,Helvetica,sans-serif}
 .perfil{font-size:14px;color:var(--texto)}
 .perfil:hover,.marca:hover{text-decoration:underline;text-underline-offset:4px}
-.hero{background:var(--papel);padding:clamp(44px,8vw,104px) 0;text-align:left}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.hero{background:var(--papel);padding:clamp(44px,6vw,84px) 0;text-align:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,790px);justify-content:center;justify-items:center;gap:32px}
+.hero-grid .acesso{width:min(100%,490px)}
 .hero h1{margin:0 0 24px;font-size:clamp(2.35rem,5.4vw,5.3rem);line-height:1.05;letter-spacing:-.039em;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--dourado)}
-.hero-copy p{margin-inline:0;max-width:48ch}
+.hero-copy p{margin-inline:auto;max-width:48ch;text-wrap:balance}
 .hero-copy .autor{font-size:14px;color:var(--secundario);margin:24px 0 0}
-.hero-copy .btn{margin-top:26px}
-.hero-grid:has(.acesso[hidden]){grid-template-columns:minmax(0,790px)}
 .janela{max-width:none;background:var(--superficie);border:1px solid var(--linha);border-radius:16px;text-align:left;padding:clamp(22px,3.5vw,38px)}
 .janela h2{margin-top:0}
 .janela input:not([type=checkbox]){border-radius:8px}
@@ -127,7 +126,6 @@ section.mod>.wrap>.rot{color:var(--dourado-texto)}
 .dica{text-align:left}
 footer .dica{text-align:center;margin:0 0 18px}
 @media(max-width:760px){
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
   .hero-copy p{font-size:16px}
 
   nav a{flex:none}
@@ -135,9 +133,9 @@ footer .dica{text-align:center;margin:0 0 18px}
 
 .nav-publica{position:static;display:flex;gap:4px;border:0;background:none;overflow:visible}
 .nav-publica a,.perfil{display:flex;align-items:center;min-height:44px}
-.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
 .hero-copy .hero-links .btn{margin:0}
-.hero-copy .autor{display:flex;align-items:center;gap:12px}
+.hero-copy .autor{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
 .autor img{border-radius:50%;flex:none;object-fit:cover}
 .autor strong,.autor span{display:block}
 .autor strong{color:var(--carvao)}
@@ -184,10 +182,10 @@ summary::marker{color:var(--dourado-texto)}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1><em>IA</em> para Negócios</h1>
-      <p>Use os guias da Alcateia Digital para montar um vendedor para WhatsApp, analisar as finanças do seu negócio e criar seu primeiro agente de IA.</p>
+      <p>Qual tarefa sua empresa repete toda semana? Escolha uma e monte seu primeiro agente de IA para testar.</p>
       <div class="hero-links">
-        <a class="btn primario" id="ir-acesso" href="#form">Acessar os prompts</a>
-        <a class="btn primario" id="ir-modulos" href="#m1" hidden>Explorar os módulos</a>
+        <a class="btn primario" id="ir-acesso" href="#form" data-modulo="m5">Criar meu primeiro agente</a>
+        <a class="btn primario" id="ir-modulos" href="#m5" hidden>Criar meu primeiro agente</a>
         <a class="btn secundario" href="#materiais">Ver materiais</a>
       </div>
       <div class="autor">
@@ -575,7 +573,7 @@ async function enviarLead(pacote){
       ev.preventDefault();
       moduloEscolhido = link.getAttribute('data-modulo');
       escolha.hidden = false;
-      escolha.textContent = 'Após o cadastro, você vai direto para: ' + link.querySelector('strong').textContent + '.';
+      escolha.textContent = 'Após o cadastro, você vai direto para: ' + (link.querySelector('strong')?.textContent || 'Diretor de IA') + '.';
       document.getElementById('nome').focus({preventScroll:true});
       form.scrollIntoView({block:'start'});
     });
