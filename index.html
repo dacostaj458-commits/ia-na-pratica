@@ -122,7 +122,8 @@ section.mod>.wrap>p{margin-inline:0}
 section.mod>.wrap>.rot{color:var(--dourado-texto)}
 .passo{text-align:left;border-top:1px solid var(--linha)}
 .caixa{max-width:880px;border-radius:12px;overflow:hidden}
-.acoes{justify-content:flex-start}
+.acoes{justify-content:flex-start;align-items:center;border-top:0}
+.abrir-ia{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;color:var(--dourado-texto);font-size:14px;text-underline-offset:3px}
 .dica{text-align:left}
 footer .dica{text-align:center;margin:0 0 18px}
 @media(max-width:760px){
@@ -148,6 +149,10 @@ footer .dica{text-align:center;margin:0 0 18px}
 .catalogo a{position:relative;display:grid;gap:7px;padding:20px 38px 22px 0;border-top:1px solid var(--linha);text-decoration:none;color:var(--carvao)}
 .catalogo a::after{content:"";position:absolute;inset:26px 8px auto auto;width:9px;height:9px;border-top:2px solid var(--dourado-texto);border-right:2px solid var(--dourado-texto);transform:rotate(45deg)}
 .catalogo a:hover strong{color:var(--dourado-texto)}
+.catalogo-destaque{grid-column:1/-1;margin-bottom:12px}
+.catalogo .catalogo-destaque a{background:var(--areia);border:1px solid var(--linha);border-radius:12px;padding:22px 44px 22px 22px}
+.catalogo .catalogo-destaque a::after{right:22px}
+.catalogo .catalogo-destaque strong{font-size:clamp(1.25rem,2.6vw,1.55rem)}
 .catalogo strong{font:800 1.125rem Arial,Helvetica,sans-serif}
 .catalogo span,.perguntas p{color:var(--texto);font-size:15px}
 .perguntas{display:grid;grid-template-columns:1fr 1.4fr;gap:28px}
@@ -156,11 +161,20 @@ footer .dica{text-align:center;margin:0 0 18px}
 .perguntas p{padding:0 0 20px;max-width:64ch}
 summary{cursor:pointer;padding:14px 0;min-height:48px;font-weight:600}
 summary::marker{color:var(--dourado-texto)}
-.leitura summary{padding-inline:20px;color:var(--texto)}
+.leitura summary{padding-inline:20px;color:var(--texto);font-size:14px}
+.leitura{border-top:1px solid var(--linha)}
 .leitura[open] summary{border-bottom:1px solid var(--linha)}
 .leitura pre{max-height:none}
 @media(max-width:760px){
   .catalogo,.perguntas{grid-template-columns:1fr}
+  .janela{padding:18px}
+  .janela>p{margin-bottom:10px}
+  .janela label{margin-top:8px;margin-bottom:4px}
+  .janela input:not([type=checkbox]){min-height:44px;padding-block:8px}
+  .janela .aceite{margin-top:12px}
+  .janela button{margin-top:12px}
+  .acoes{gap:4px 8px;padding:12px 14px}
+  .acoes button{flex-basis:100%}
   .masthead-inner{flex-wrap:wrap;column-gap:12px;row-gap:0}
   .nav-publica{order:3;width:100%;border-top:1px solid var(--linha)}
   .nav-publica a{padding-inline:0;margin-inline-end:20px}
@@ -216,9 +230,9 @@ summary::marker{color:var(--dourado-texto)}
   <div class="wrap">
     <h2 id="titulo-materiais">Escolha por onde começar</h2>
     <ul class="catalogo">
+      <li class="catalogo-destaque"><a href="#m5" data-modulo="m5"><strong>Diretor de IA</strong><span>Escolha uma tarefa repetitiva e receba a missão, as instruções e três testes para seu primeiro agente.</span></a></li>
       <li><a href="#m2" data-modulo="m2"><strong>Vendedor para WhatsApp</strong><span>Monte o atendimento, prepare respostas a objeções e defina quando chamar sua equipe.</span></a></li>
       <li><a href="#m4" data-modulo="m4"><strong>Diretor Financeiro</strong><span>Organize os números para entender margem, caixa e ponto de equilíbrio.</span></a></li>
-      <li><a href="#m5" data-modulo="m5"><strong>Diretor de IA</strong><span>Escolha uma tarefa da sua rotina e monte um agente com instruções e testes.</span></a></li>
     </ul>
   </div>
 </section>
@@ -245,7 +259,9 @@ summary::marker{color:var(--dourado-texto)}
   <p class="rot">Módulo 2 · vendas</p>
   <h2>Monte seu Vendedor de IA</h2>
   <p>Versão completa, com os métodos SPIN e BANT. Copie, cole na IA e responda às perguntas. No fim, teste mandando: “Oi, quanto custa?”</p>
-  <div class="caixa"><details class="leitura"><summary>Ler prompt completo</summary><pre id="p-vendedor">Você é um especialista em vendas consultivas e em criar vendedores de IA para WhatsApp. Sua missão é montar comigo o MEU VENDEDOR DE IA completo, pronto para eu colar numa ferramenta e usar amanhã.
+  <div class="caixa">
+    <div class="acoes"><button class="primario" data-copiar="p-vendedor">Copiar prompt</button><a class="abrir-ia" data-abrir="chatgpt" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="abrir-ia" data-abrir="claude" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
+    <details class="leitura"><summary>Ler prompt completo</summary><pre id="p-vendedor">Você é um especialista em vendas consultivas e em criar vendedores de IA para WhatsApp. Sua missão é montar comigo o MEU VENDEDOR DE IA completo, pronto para eu colar numa ferramenta e usar amanhã.
 
 REGRAS DA CONVERSA
 - Faça UMA pergunta por vez e espere a minha resposta. No máximo 8 perguntas.
@@ -295,7 +311,6 @@ Depois do prompt, entregue:
 - o passo a passo para criar o vendedor como um Gem no Gemini, um GPT no ChatGPT ou um Projeto no Claude, e como ligar no WhatsApp depois.
 
 Comece agora pela primeira pergunta.</pre></details>
-    <div class="acoes"><button class="primario" data-copiar="p-vendedor">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
   </div>
 </div></section>
 
@@ -317,7 +332,9 @@ Comece agora pela primeira pergunta.</pre></details>
   <p class="rot">Módulo 4</p>
   <h2>Seu Diretor Financeiro de IA</h2>
   <p>Raio-X, diagnóstico e plano: margem, ponto de equilíbrio, fôlego de caixa, vazamentos e as decisões desta semana.</p>
-  <div class="caixa"><details class="leitura"><summary>Ler prompt completo</summary><pre id="p-financeiro">Você é meu Diretor Financeiro. Fale comigo como um sócio experiente e didático: simples, direto, com números. Seu trabalho é transformar os números do meu negócio em decisões.
+  <div class="caixa">
+    <div class="acoes"><button class="primario" data-copiar="p-financeiro">Copiar prompt</button><a class="abrir-ia" data-abrir="chatgpt" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="abrir-ia" data-abrir="claude" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no Claude</a></div>
+    <details class="leitura"><summary>Ler prompt completo</summary><pre id="p-financeiro">Você é meu Diretor Financeiro. Fale comigo como um sócio experiente e didático: simples, direto, com números. Seu trabalho é transformar os números do meu negócio em decisões.
 
 REGRAS
 - Faça UMA pergunta por vez e espere a minha resposta.
@@ -361,7 +378,6 @@ ETAPA 3 · O PLANO
 Feche perguntando se quero simular algum cenário: aumento de preço, corte de custo ou uma nova contratação.
 
 Comece agora pela primeira pergunta.</pre></details>
-    <div class="acoes"><button class="primario" data-copiar="p-financeiro">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no Claude</a></div>
   </div>
   <p class="dica">Não cole dados sensíveis, como CPF, senhas ou números de conta.</p>
 </div></section>
@@ -370,7 +386,9 @@ Comece agora pela primeira pergunta.</pre></details>
   <p class="rot">Módulo 5 · o mais completo</p>
   <h2>Diretor de IA: seu primeiro agente completo</h2>
   <p>Ele entende a sua rotina, escolhe a tarefa que mais devolve tempo e entrega o agente pronto: instruções, arquivos de contexto, testes, rotina, meta e o passo a passo para criar. Segue o Método MISSÃO.</p>
-  <div class="caixa"><details class="leitura"><summary>Ler prompt completo</summary><pre id="p-diretor">==================== INÍCIO DO PROMPT ====================
+  <div class="caixa">
+    <div class="acoes"><button class="primario" data-copiar="p-diretor">Copiar prompt</button><a class="abrir-ia" data-abrir="claude" data-alvo="p-diretor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
+    <details class="leitura"><summary>Ler prompt completo</summary><pre id="p-diretor">==================== INÍCIO DO PROMPT ====================
 
 Você é meu Diretor de Inteligência Artificial. Seu trabalho não é me explicar o que é IA nem me dar uma lista de ideias. Seu trabalho é entender o meu negócio, escolher onde a IA me devolve mais tempo ou dinheiro e sair desta conversa comigo com um AGENTE DE IA COMPLETO, pronto para trabalhar.
 
@@ -499,7 +517,6 @@ Termine me explicando como revisar o agente depois de uma semana de uso:
 E diga: "Quando quiser revisar, volte aqui, cole as conversas em que ele errou e diga REVISAR."
 
 Comece agora pela etapa M, com a sua apresentação e a primeira pergunta.</pre></details>
-    <div class="acoes"><button class="primario" data-copiar="p-diretor">Copiar prompt completo</button><a class="btn secundario" data-abrir="claude" data-alvo="p-diretor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
   </div>
   <p class="dica">Esse prompt é longo: use o botão Copiar e cole na conversa.</p>
 </div></section>
