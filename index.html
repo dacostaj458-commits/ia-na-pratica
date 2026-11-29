@@ -3,59 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IA na Prática · Juan da Costa</title>
-<meta name="description" content="Os agentes de IA da palestra IA na Prática, na Imersão Destravar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<title>IA na Prática para Empresas | Alcateia Digital</title>
+<meta name="description" content="Prompts e guias da Alcateia Digital para aplicar inteligência artificial em vendas, finanças e liderança e criar seu primeiro agente de IA.">
+<meta property="og:title" content="IA na Prática para Empresas | Alcateia Digital">
+<meta property="og:description" content="Aprenda a usar IA na sua empresa com os prompts e guias da Alcateia Digital.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF9F6">
 <style>
-:root{--fundo:#061A1B;--fundo2:#0A2D2E;--escuro:#000B0C;--branco:#FCFBFC;--texto:#B9CFCC;--cinza:#7FA29E;--linha:#1E4D4B;--ciano:#22E0D0;--petroleo:#014A4B}
+:root{
+  color-scheme:light;
+  --papel:#FAF9F6;
+  --superficie:#FFFFFF;
+  --areia:#F3EFE6;
+  --carvao:#20211F;
+  --texto:#45453F;
+  --secundario:#64645B;
+  --linha:#DCD3C3;
+  --campo:#A69D8E;
+  --dourado:#A38C61;
+  --dourado-texto:#715A32;
+  --dourado-claro:#E9DCC1;
+  --erro:#9A3327;
+}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--fundo);color:var(--branco);font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.55}
-h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:-.5px;line-height:1.12}
-a{color:var(--ciano)}
+body{background:var(--papel);color:var(--carvao);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.5px;line-height:1.12}
+a{color:var(--dourado-texto)}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-.rot{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ciano)}
-header{background:var(--escuro);padding:56px 0 48px;border-bottom:1px solid var(--linha)}
+.rot{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dourado-texto)}
+header{background:var(--areia);padding:56px 0 48px;border-bottom:1px solid var(--linha)}
 header h1{font-size:clamp(40px,9vw,72px);margin:14px 0 14px}
 header p{color:var(--texto);font-size:18px;max-width:620px}
-.autor{margin-top:22px;font-size:15px;color:var(--cinza)}
-nav{position:sticky;top:0;z-index:5;background:rgba(6,26,27,.96);border-bottom:1px solid var(--linha);overflow-x:auto;white-space:nowrap}
+.autor{margin-top:22px;font-size:15px;color:var(--secundario)}
+nav{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linha);overflow-x:auto;white-space:nowrap}
 nav .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
-nav a{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:13px;color:var(--texto);text-decoration:none;padding:7px 12px;border:1px solid var(--linha);border-radius:999px}
-nav a:hover{color:var(--branco);border-color:var(--ciano)}
+nav a{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:13px;color:var(--texto);text-decoration:none;padding:7px 12px;border:1px solid var(--linha);border-radius:999px}
+nav a:hover{color:var(--carvao);border-color:var(--dourado-texto)}
 section.mod{padding:48px 0;border-bottom:1px solid var(--linha)}
 section.mod h2{font-size:clamp(26px,5vw,36px);margin:10px 0 12px}
 section.mod>.wrap>p{color:var(--texto);max-width:680px}
 .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:24px}
-.passo{border-top:2px solid var(--ciano);padding-top:12px}
-.passo b{display:block;font-family:Montserrat,Arial,sans-serif;font-size:18px;margin:4px 0 4px}
-.passo span{font-size:13px;color:var(--ciano);font-weight:600;letter-spacing:1px}
+.passo{border-top:2px solid var(--dourado-texto);padding-top:12px}
+.passo b{display:block;font-family:Arial,Helvetica,sans-serif;font-size:18px;margin:4px 0 4px}
+.passo span{font-size:13px;color:var(--dourado-texto);font-weight:600;letter-spacing:1px}
 .passo p{font-size:15px;color:var(--texto)}
-.caixa{margin-top:22px;border:1px solid var(--petroleo);background:#021213}
-.caixa pre{font-family:'JetBrains Mono',Menlo,monospace;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;color:var(--branco);padding:20px;max-height:340px;overflow:auto}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px;border-top:1px solid var(--petroleo)}
-button,.btn{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:14px;border:0;cursor:pointer;padding:13px 18px;text-decoration:none;display:inline-block}
-.primario{background:var(--ciano);color:var(--escuro)}
-.secundario{background:transparent;color:var(--branco);border:1px solid var(--linha)}
-.secundario:hover{border-color:var(--ciano)}
-.dica{margin-top:14px;font-size:15px;color:var(--cinza)}
+.caixa{margin-top:22px;border:1px solid var(--linha);background:var(--superficie)}
+.caixa pre{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;color:var(--carvao);padding:20px;max-height:340px;overflow:auto}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px;border-top:1px solid var(--linha)}
+button,.btn{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:14px;border:0;cursor:pointer;padding:13px 18px;text-decoration:none;display:inline-block}
+.primario{background:var(--carvao);color:var(--papel)}
+.secundario{background:transparent;color:var(--carvao);border:1px solid var(--linha)}
+.secundario:hover{border-color:var(--dourado-texto)}
+.dica{margin-top:14px;font-size:15px;color:var(--secundario)}
 footer{padding:56px 0 80px;text-align:center}
 footer h2{font-size:30px;margin:10px 0 16px}
-/* pop-up */
-.veu{position:fixed;inset:0;z-index:50;background:rgba(0,11,12,.88);display:flex;align-items:center;justify-content:center;padding:20px}
-.veu[hidden]{display:none}
-.janela{width:100%;max-width:440px;background:var(--fundo2);border:1px solid var(--petroleo);padding:28px}
+.janela{width:100%;max-width:440px;background:var(--superficie);border:1px solid var(--linha);padding:28px}
 .janela h2{font-size:26px;margin:10px 0 8px}
 .janela>p{color:var(--texto);font-size:15px;margin-bottom:18px}
 label{display:block;font-size:13px;font-weight:600;color:var(--texto);margin:12px 0 6px}
-input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;color:var(--branco);background:var(--escuro);border:1px solid var(--linha);padding:12px 14px}
-input:focus{outline:2px solid var(--ciano);outline-offset:0;border-color:var(--ciano)}
-.aceite{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--cinza)}
-.aceite input{margin-top:3px;accent-color:var(--ciano)}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;color:var(--carvao);background:var(--papel);border:1px solid var(--campo);padding:12px 14px}
+input:focus{outline:2px solid var(--dourado-texto);outline-offset:0;border-color:var(--dourado-texto)}
+.aceite{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--secundario)}
+.aceite input{margin-top:3px;accent-color:var(--dourado-texto)}
 .janela button{width:100%;margin-top:18px;padding:15px}
-.erro{color:#FF9B85;font-size:13px;margin-top:10px;min-height:18px}
-.travado{filter:blur(6px);pointer-events:none;user-select:none}
+.erro{color:var(--erro);font-size:13px;margin-top:10px;min-height:18px}
 /* tudo centralizado */
 header,section.mod,footer{text-align:center}
 header p,section.mod>.wrap>p{margin-left:auto;margin-right:auto}
@@ -70,39 +82,151 @@ nav{white-space:normal}
 .janela{text-align:center}
 .janela label{text-align:left}
 .janela .aceite{text-align:left}
-.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ciano);color:var(--escuro);font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:14px;padding:12px 18px;z-index:60;opacity:0;transition:opacity .2s}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dourado-texto);color:var(--areia);font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:14px;padding:12px 18px;z-index:60;opacity:0;transition:opacity .2s}
 .aviso.on{opacity:1}
+
+/* Abertura e acesso ao material */
+[hidden]{display:none !important}
+::selection{background:var(--dourado-texto);color:var(--areia)}
+:focus-visible{outline:2px solid var(--dourado-texto);outline-offset:4px}
+input::placeholder{color:var(--secundario)}
+.masthead{background:var(--papel);border-bottom:1px solid var(--linha)}
+.masthead-inner,.hero-grid,.materiais .wrap,.duvidas .wrap,nav .wrap,section.mod>.wrap{max-width:1200px;padding-inline:clamp(22px,5vw,64px)}
+.masthead-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca,.perfil{text-decoration:none}
+.marca{color:var(--carvao);font:800 18px Arial,Helvetica,sans-serif}
+.perfil{font-size:14px;color:var(--texto)}
+.perfil:hover,.marca:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--papel);padding:clamp(44px,8vw,104px) 0;text-align:left}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.hero h1{margin:0 0 24px;font-size:clamp(2.35rem,5.4vw,5.3rem);line-height:1.05;letter-spacing:-.039em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--dourado)}
+.hero-copy p{margin-inline:0;max-width:48ch}
+.hero-copy .autor{font-size:14px;color:var(--secundario);margin:24px 0 0}
+.hero-copy .btn{margin-top:26px}
+.hero-grid:has(.acesso[hidden]){grid-template-columns:minmax(0,790px)}
+.janela{max-width:none;background:var(--superficie);border:1px solid var(--linha);border-radius:16px;text-align:left;padding:clamp(22px,3.5vw,38px)}
+.janela h2{margin-top:0}
+.janela input:not([type=checkbox]){border-radius:8px}
+.janela .erro:empty{display:none}
+.janela button:disabled{opacity:.65;cursor:wait}
+.btn,button{border-radius:8px}
+.primario:hover:not(:disabled){background:var(--dourado-claro);color:var(--carvao)}
+
+
+nav .wrap{justify-content:flex-start;flex-wrap:nowrap}
+nav a{border:0;border-radius:6px;padding:11px 12px}
+nav a:hover{background:var(--areia)}
+section.mod{scroll-margin-top:68px;text-align:left;padding-block:clamp(42px,7vw,84px)}
+section.mod:nth-of-type(even){background:var(--areia)}
+section.mod>.wrap>p{margin-inline:0}
+section.mod>.wrap>.rot{color:var(--dourado-texto)}
+.passo{text-align:left;border-top:1px solid var(--linha)}
+.caixa{max-width:880px;border-radius:12px;overflow:hidden}
+.acoes{justify-content:flex-start}
+.dica{text-align:left}
+footer .dica{text-align:center;margin:0 0 18px}
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-copy p{font-size:16px}
+
+  nav a{flex:none}
+}
+
+.nav-publica{position:static;display:flex;gap:4px;border:0;background:none;overflow:visible}
+.nav-publica a,.perfil{display:flex;align-items:center;min-height:44px}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-copy .hero-links .btn{margin:0}
+.hero-copy .autor{display:flex;align-items:center;gap:12px}
+.autor img{border-radius:50%;object-fit:cover;object-position:center 26%}
+.autor strong,.autor span{display:block}
+.autor strong{color:var(--carvao)}
+.janela{scroll-margin-top:20px}
+.janela .escolha{background:var(--areia);border-radius:8px;color:var(--dourado-texto);padding:10px 12px;margin-bottom:16px}
+.janela [aria-invalid=true]{border-color:var(--erro)}
+.materiais,.duvidas{padding-block:clamp(46px,7vw,88px);border-bottom:1px solid var(--linha)}
+.materiais h2,.duvidas h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.03em}
+.catalogo{display:grid;grid-template-columns:1fr 1fr;list-style:none;padding:0;margin-top:27px;column-gap:clamp(22px,5vw,64px)}
+.catalogo a{position:relative;display:grid;gap:7px;padding:20px 38px 22px 0;border-top:1px solid var(--linha);text-decoration:none;color:var(--carvao)}
+.catalogo a::after{content:"";position:absolute;inset:26px 8px auto auto;width:9px;height:9px;border-top:2px solid var(--dourado-texto);border-right:2px solid var(--dourado-texto);transform:rotate(45deg)}
+.catalogo a:hover strong{color:var(--dourado-texto)}
+.catalogo strong{font:800 1.125rem Arial,Helvetica,sans-serif}
+.catalogo span,.perguntas p{color:var(--texto);font-size:15px}
+.perguntas{display:grid;grid-template-columns:1fr 1.4fr;gap:28px}
+.perguntas details{border-top:1px solid var(--linha)}
+.perguntas details:last-child{border-bottom:1px solid var(--linha)}
+.perguntas p{padding:0 0 20px;max-width:64ch}
+summary{cursor:pointer;padding:14px 0;min-height:48px;font-weight:600}
+summary::marker{color:var(--dourado-texto)}
+.leitura summary{padding-inline:20px;color:var(--texto)}
+.leitura[open] summary{border-bottom:1px solid var(--linha)}
+.leitura pre{max-height:none}
+@media(max-width:760px){
+  .catalogo,.perguntas{grid-template-columns:1fr}
+  .masthead-inner{flex-wrap:wrap;column-gap:12px;row-gap:0}
+  .nav-publica{order:3;width:100%;border-top:1px solid var(--linha)}
+  .nav-publica a{padding-inline:0;margin-inline-end:20px}
+}
 </style>
 </head>
 <body>
 
-<div class="veu" id="veu" role="dialog" aria-modal="true" aria-labelledby="tit-pop">
-  <form class="janela" id="form" novalidate>
-    <p class="rot">Imersão Destravar</p>
-    <h2 id="tit-pop">Libere os agentes da palestra</h2>
-    <p>Deixe seus dados para acessar os prompts e montar seus agentes junto comigo.</p>
+<div class="masthead" id="inicio"><div class="wrap masthead-inner">
+  <a class="marca" href="#inicio">Alcateia Digital</a>
+  <nav class="nav-publica" aria-label="Visão geral">
+    <a href="#materiais">Materiais</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="perfil" href="https://www.instagram.com/juandacostabr/" target="_blank" rel="noopener">@juandacostabr</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Coloque a <em>IA</em> para trabalhar na sua empresa.</h1>
+      <p>Use os guias da Alcateia Digital para montar um vendedor para WhatsApp, analisar as finanças do seu negócio e criar seu primeiro agente de IA.</p>
+      <div class="hero-links">
+        <a class="btn primario" id="ir-acesso" href="#form">Acessar os prompts</a>
+        <a class="btn primario" id="ir-modulos" href="#m1" hidden>Explorar os módulos</a>
+        <a class="btn secundario" href="#materiais">Ver materiais</a>
+      </div>
+      <div class="autor">
+        <img src="data:image/webp;base64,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" alt="" width="48" height="48">
+        <div><strong>Juan da Costa</strong><span>Alcateia Digital</span></div>
+      </div>
+    </div>
+    <div class="acesso" id="veu">
+  <form class="janela" id="form" aria-labelledby="tit-pop" aria-describedby="descricao-acesso escolha-acesso" tabindex="-1" novalidate>
+    <h2 id="tit-pop">Acesse a central de IA</h2>
+    <p id="descricao-acesso">Cadastre-se para acessar os guias e prompts completos.</p>
+    <p class="escolha" id="escolha-acesso" role="status" hidden></p>
     <label for="nome">Nome</label>
     <input type="text" id="nome" name="nome" autocomplete="name" required>
     <label for="tel">WhatsApp</label>
     <input type="tel" id="tel" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(62) 9 9999-9999" required>
     <label for="instagram">Instagram</label>
     <input type="text" id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@seuinstagram" required>
-    <label class="aceite"><input type="checkbox" id="aceite" required> <span>Aceito receber conteúdos de Juan da Costa por WhatsApp e Instagram. Posso sair quando quiser.</span></label>
+    <label class="aceite"><input type="checkbox" id="aceite" required> <span>Aceito receber conteúdos da Alcateia Digital por WhatsApp e Instagram. Posso cancelar a qualquer momento.</span></label>
     <button type="submit" class="primario" id="enviar">Liberar acesso</button>
-    <p class="erro" id="erro" aria-live="polite"></p>
+    <p class="erro" id="erro" role="alert"></p>
   </form>
-</div>
-
-<div id="conteudo" class="travado">
-<header>
-  <div class="wrap">
-    <p class="rot">Imersão Destravar · Goiânia · 28/11/2026</p>
-    <h1>IA na prática</h1>
-    <p>Os agentes de IA da palestra. Copie, cole no ChatGPT, no Gemini ou no Claude, e monte junto comigo.</p>
-    <p class="autor">Juan da Costa · Alcateia Digital · <a href="https://www.instagram.com/juandacostabr/" target="_blank" rel="noopener">@juandacostabr</a></p>
+    </div>
   </div>
 </header>
+<main>
+<section class="materiais" id="materiais" aria-labelledby="titulo-materiais">
+  <div class="wrap">
+    <h2 id="titulo-materiais">Escolha por onde começar</h2>
+    <ul class="catalogo">
+      <li><a href="#m2" data-modulo="m2"><strong>Vendedor para WhatsApp</strong><span>Monte o atendimento, prepare respostas a objeções e defina quando chamar sua equipe.</span></a></li>
+      <li><a href="#m4" data-modulo="m4"><strong>Diretor Financeiro</strong><span>Organize os números para entender margem, caixa e ponto de equilíbrio.</span></a></li>
+      <li><a href="#m5" data-modulo="m5"><strong>Diretor de IA</strong><span>Escolha uma tarefa da sua rotina e monte um agente com instruções e testes.</span></a></li>
+      <li><a href="#m6" data-modulo="m6"><strong>Conversa difícil</strong><span>Prepare a conversa, ensaie como lidar com reações e defina o acompanhamento.</span></a></li>
+    </ul>
+  </div>
+</section>
 
+<div id="conteudo" hidden>
 <nav aria-label="Módulos"><div class="wrap">
   <a href="#m1">1. Agente</a><a href="#m2">2. Vendedor</a><a href="#m3">3. Virar agente</a><a href="#m4">4. Financeiro</a><a href="#m5">5. Diretor de IA</a><a href="#m6">6. Conversa difícil</a><a href="#m7">Método MISSÃO</a>
 </div></nav>
@@ -121,10 +245,10 @@ nav{white-space:normal}
 </div></section>
 
 <section class="mod" id="m2"><div class="wrap">
-  <p class="rot">Módulo 2 · ao vivo</p>
+  <p class="rot">Módulo 2 · vendas</p>
   <h2>Monte seu Vendedor de IA</h2>
   <p>Versão completa, com os métodos SPIN e BANT. Copie, cole na IA e responda às perguntas. No fim, teste mandando: “Oi, quanto custa?”</p>
-  <div class="caixa"><pre id="p-vendedor">Você é um especialista em vendas consultivas e em criar vendedores de IA para WhatsApp. Sua missão é montar comigo o MEU VENDEDOR DE IA completo, pronto para eu colar numa ferramenta e usar amanhã.
+  <div class="caixa"><details class="leitura"><summary>Ler prompt completo</summary><pre id="p-vendedor">Você é um especialista em vendas consultivas e em criar vendedores de IA para WhatsApp. Sua missão é montar comigo o MEU VENDEDOR DE IA completo, pronto para eu colar numa ferramenta e usar amanhã.
 
 REGRAS DA CONVERSA
 - Faça UMA pergunta por vez e espere a minha resposta. No máximo 8 perguntas.
@@ -173,7 +297,7 @@ Depois do prompt, entregue:
 - três testes: um cliente comum, um que pergunta só o preço ("Oi, quanto custa?") e um que reclama; para cada um, como seria uma boa resposta;
 - o passo a passo para criar o vendedor como um Gem no Gemini, um GPT no ChatGPT ou um Projeto no Claude, e como ligar no WhatsApp depois.
 
-Comece agora pela primeira pergunta.</pre>
+Comece agora pela primeira pergunta.</pre></details>
     <div class="acoes"><button class="primario" data-copiar="p-vendedor">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-vendedor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
   </div>
 </div></section>
@@ -196,7 +320,7 @@ Comece agora pela primeira pergunta.</pre>
   <p class="rot">Módulo 4</p>
   <h2>Seu Diretor Financeiro de IA</h2>
   <p>Raio-X, diagnóstico e plano: margem, ponto de equilíbrio, fôlego de caixa, vazamentos e as decisões desta semana.</p>
-  <div class="caixa"><pre id="p-financeiro">Você é meu Diretor Financeiro. Fale comigo como um sócio experiente e didático: simples, direto, com números. Seu trabalho é transformar os números do meu negócio em decisões.
+  <div class="caixa"><details class="leitura"><summary>Ler prompt completo</summary><pre id="p-financeiro">Você é meu Diretor Financeiro. Fale comigo como um sócio experiente e didático: simples, direto, com números. Seu trabalho é transformar os números do meu negócio em decisões.
 
 REGRAS
 - Faça UMA pergunta por vez e espere a minha resposta.
@@ -239,7 +363,7 @@ ETAPA 3 · O PLANO
 
 Feche perguntando se quero simular algum cenário: aumento de preço, corte de custo ou uma nova contratação.
 
-Comece agora pela primeira pergunta.</pre>
+Comece agora pela primeira pergunta.</pre></details>
     <div class="acoes"><button class="primario" data-copiar="p-financeiro">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-financeiro" href="#" target="_blank" rel="noopener">Abrir no Claude</a></div>
   </div>
   <p class="dica">Não cole dados sensíveis, como CPF, senhas ou números de conta.</p>
@@ -249,7 +373,7 @@ Comece agora pela primeira pergunta.</pre>
   <p class="rot">Módulo 5 · o mais completo</p>
   <h2>Diretor de IA: seu primeiro agente completo</h2>
   <p>Ele entende a sua rotina, escolhe a tarefa que mais devolve tempo e entrega o agente pronto: instruções, arquivos de contexto, testes, rotina, meta e o passo a passo para criar. Segue o Método MISSÃO.</p>
-  <div class="caixa"><pre id="p-diretor">==================== INÍCIO DO PROMPT ====================
+  <div class="caixa"><details class="leitura"><summary>Ler prompt completo</summary><pre id="p-diretor">==================== INÍCIO DO PROMPT ====================
 
 Você é meu Diretor de Inteligência Artificial. Seu trabalho não é me explicar o que é IA nem me dar uma lista de ideias. Seu trabalho é entender o meu negócio, escolher onde a IA me devolve mais tempo ou dinheiro e sair desta conversa comigo com um AGENTE DE IA COMPLETO, pronto para trabalhar.
 
@@ -377,7 +501,7 @@ Termine me explicando como revisar o agente depois de uma semana de uso:
 - decidir: corrigir, manter, ampliar para outra tarefa ou encerrar.
 E diga: "Quando quiser revisar, volte aqui, cole as conversas em que ele errou e diga REVISAR."
 
-Comece agora pela etapa M, com a sua apresentação e a primeira pergunta.</pre>
+Comece agora pela etapa M, com a sua apresentação e a primeira pergunta.</pre></details>
     <div class="acoes"><button class="primario" data-copiar="p-diretor">Copiar prompt completo</button><a class="btn secundario" data-abrir="claude" data-alvo="p-diretor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
   </div>
   <p class="dica">Esse prompt é longo: use o botão Copiar e cole na conversa.</p>
@@ -387,7 +511,7 @@ Comece agora pela etapa M, com a sua apresentação e a primeira pergunta.</pre>
   <p class="rot">Módulo 6 · inteligência emocional</p>
   <h2>Prepare uma conversa difícil</h2>
   <p>A IA não sente por você. Ela ajuda você a se preparar por dentro, montar o roteiro e lidar com as reações difíceis.</p>
-  <div class="caixa"><pre id="p-conversa">Você é um mentor de liderança com experiência em inteligência emocional. Vou ter uma conversa difícil com uma pessoa da minha equipe e quero ser firme e humano ao mesmo tempo. Me ajude a me preparar.
+  <div class="caixa"><details class="leitura"><summary>Ler prompt completo</summary><pre id="p-conversa">Você é um mentor de liderança com experiência em inteligência emocional. Vou ter uma conversa difícil com uma pessoa da minha equipe e quero ser firme e humano ao mesmo tempo. Me ajude a me preparar.
 
 REGRAS
 - Faça UMA pergunta por vez e espere a minha resposta. No máximo 7 perguntas.
@@ -424,13 +548,13 @@ ETAPA 4 · DEPOIS DA CONVERSA
 - O que fazer se o combinado não for cumprido.
 - Me lembre de reconhecer a melhora, quando ela vier.
 
-Comece agora pela primeira pergunta.</pre>
+Comece agora pela primeira pergunta.</pre></details>
     <div class="acoes"><button class="primario" data-copiar="p-conversa">Copiar prompt</button><a class="btn secundario" data-abrir="chatgpt" data-alvo="p-conversa" href="#" target="_blank" rel="noopener">Abrir no ChatGPT</a><a class="btn secundario" data-abrir="claude" data-alvo="p-conversa" href="#" target="_blank" rel="noopener">Abrir no Claude</a></div>
   </div>
 </div></section>
 
 <section class="mod" id="m7"><div class="wrap">
-  <p class="rot">Como implantar na sua empresa</p>
+  <p class="rot">Como aplicar IA na sua empresa</p>
   <h2>Método MISSÃO</h2>
   <div class="passos">
     <div class="passo"><span>M</span><b>Mapear</b><p>Onde a rotina trava hoje.</p></div>
@@ -442,13 +566,26 @@ Comece agora pela primeira pergunta.</pre>
   </div>
 </div></section>
 
-<footer><div class="wrap">
-  <p class="rot">Vamos continuar</p>
-  <h2>Me siga no Instagram</h2>
-  <a class="btn primario" href="https://www.instagram.com/juandacostabr/" target="_blank" rel="noopener">@juandacostabr</a>
-  <p class="dica" style="margin-top:22px">Não é motivação. É movimento.</p>
-</div></footer>
 </div>
+
+<section class="duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
+  <div class="wrap perguntas">
+    <h2 id="titulo-duvidas">Perguntas frequentes</h2>
+    <div>
+      <details><summary>Preciso saber programar?</summary><p>Você pode começar copiando um prompt e colando no ChatGPT, no Gemini ou no Claude.</p></details>
+      <details><summary>Por qual prompt eu começo?</summary><p>Se você já tem uma tarefa em mente, escolha o material mais próximo dela. Se ainda está em dúvida, o Diretor de IA ajuda a identificar uma tarefa e montar seu primeiro agente.</p></details>
+      <details><summary>Como acesso o material completo?</summary><p>Preencha o cadastro nesta página. Os módulos serão liberados com o texto completo e um botão para copiar.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <h2>Alcateia Digital</h2>
+  <p class="dica">Acompanhe o Juan da Costa para ver mais aplicações de IA em empresas.</p>
+  <a class="btn primario" href="https://www.instagram.com/juandacostabr/" target="_blank" rel="noopener">@juandacostabr</a>
+
+</div></footer>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite">Copiado!</div>
 
@@ -458,35 +595,96 @@ var FORM_URL = "https://apfysiggpnjonluwmqwy.supabase.co/functions/v1/public-for
 var ORIGEM = "palestra-ia-destravar-2026-11-28";
 
 function novoId(){ if(window.crypto&&crypto.randomUUID) return crypto.randomUUID(); return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);}); }
-function enviarLead(pacote){
-  return fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pacote)})
-    .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r; });
+async function enviarLead(pacote){
+  var controller = new AbortController();
+  var timeout = setTimeout(function(){ controller.abort(); },8000);
+  try {
+    var resposta = await fetch(FORM_URL,{signal:controller.signal,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pacote)});
+    if(!resposta.ok){ throw new Error('status '+resposta.status); }
+    var resultado = await resposta.json();
+    if(resultado.ok !== true){ throw new Error('Envio sem confirmação'); }
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 // reenvia um lead que ficou pendente (ex.: internet caiu na hora)
 (function(){ try{ var p=localStorage.getItem('ia-pratica-pendente'); if(p){ enviarLead(JSON.parse(p)).then(function(){ localStorage.removeItem('ia-pratica-pendente'); }).catch(function(){}); } }catch(e){} })();
 
 (function(){
   var veu=document.getElementById('veu'), conteudo=document.getElementById('conteudo'), form=document.getElementById('form'), erro=document.getElementById('erro'), botao=document.getElementById('enviar');
-  function liberar(){ veu.hidden=true; conteudo.classList.remove('travado'); }
+  var atalho = document.getElementById('ir-modulos');
+  var irAcesso = document.getElementById('ir-acesso');
+  var escolha = document.getElementById('escolha-acesso');
+  var moduloEscolhido = '';
+  document.querySelectorAll('[data-modulo]').forEach(function(link){
+    link.addEventListener('click', function(ev){
+      if(!conteudo.hidden || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey){ return; }
+      ev.preventDefault();
+      moduloEscolhido = link.getAttribute('data-modulo');
+      escolha.hidden = false;
+      escolha.textContent = 'Após o cadastro, você vai direto para: ' + link.querySelector('strong').textContent + '.';
+      document.getElementById('nome').focus({preventScroll:true});
+      form.scrollIntoView({block:'start'});
+    });
+  });
+  function liberar(){
+    veu.hidden = true;
+    conteudo.hidden = false;
+    atalho.hidden = false;
+    irAcesso.hidden = true;
+  }
   var ok=false; try{ ok=localStorage.getItem('ia-pratica-liberado')==='1'; }catch(e){}
-  if(ok){ liberar(); } else { setTimeout(function(){ try{ document.getElementById('nome').focus(); }catch(e){} },50); }
+  if(ok){
+    liberar();
+    var modulo = document.getElementById(location.hash.slice(1));
+    if(modulo && conteudo.contains(modulo)){ modulo.scrollIntoView(); }
+  }
 
   function soDigitos(s){ return (s||'').replace(/\D/g,''); }
+  function informarErro(id, mensagem){
+    var campo = document.getElementById(id);
+    campo.setAttribute('aria-invalid','true');
+    campo.setAttribute('aria-describedby','erro');
+    erro.textContent = mensagem;
+    campo.focus();
+  }
+  function limparErro(){
+    var campo = form.querySelector('[aria-invalid=true]');
+    if(!campo){ return; }
+    campo.removeAttribute('aria-invalid');
+    campo.removeAttribute('aria-describedby');
+    erro.textContent = '';
+  }
+  form.addEventListener('input', function(ev){
+    if(ev.target.getAttribute('aria-invalid') === 'true'){ limparErro(); }
+  });
   form.addEventListener('submit', function(ev){
-    ev.preventDefault(); erro.textContent='';
+    ev.preventDefault();
+    limparErro();
     var nome=document.getElementById('nome').value.trim();
     var tel=document.getElementById('tel').value.trim();
     var insta=document.getElementById('instagram').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[\/?#].*$/,'').replace(/^@+/,'');
     var aceite=document.getElementById('aceite').checked;
-    if(nome.length<2){ erro.textContent='Digite seu nome.'; return; }
-    if(soDigitos(tel).length<10){ erro.textContent='Digite seu WhatsApp com DDD.'; return; }
-    if(!/^[A-Za-z0-9._]{2,30}$/.test(insta)){ erro.textContent='Digite seu Instagram, por exemplo @seuperfil.'; return; }
-    if(!aceite){ erro.textContent='Marque o aceite para continuar.'; return; }
+    if(nome.length<2){ informarErro('nome','Digite seu nome.'); return; }
+    if(soDigitos(tel).length<10){ informarErro('tel','Digite seu WhatsApp com DDD.'); return; }
+    if(!/^[A-Za-z0-9._]{2,30}$/.test(insta)){ informarErro('instagram','Digite seu Instagram, por exemplo @seuperfil.'); return; }
+    if(!aceite){ informarErro('aceite','Marque o aceite para continuar.'); return; }
     botao.disabled=true; botao.textContent='Liberando...';
     var q=new URLSearchParams(location.search), tracking={origem:ORIGEM};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) tracking[k]=q.get(k); });
     var pacote={ request_id:novoId(), values:{ nome:nome, whatsapp:soDigitos(tel), instagram:'@'+insta.toLowerCase(), aceite:'sim' }, tracking:tracking };
-    function abrir(){ try{ localStorage.setItem('ia-pratica-liberado','1'); }catch(e){} liberar(); }
+    function abrir(){
+      try{ localStorage.setItem('ia-pratica-liberado','1'); }catch(e){}
+      liberar();
+      var modulo = document.getElementById(moduloEscolhido || location.hash.slice(1));
+      if(modulo && conteudo.contains(modulo)){
+        modulo.setAttribute('tabindex', '-1');
+        modulo.focus({preventScroll:true});
+        modulo.scrollIntoView();
+      } else {
+        atalho.focus();
+      }
+    }
     enviarLead(pacote).then(abrir).catch(function(){
       // não trava a plateia: libera e tenta de novo depois
       try{ localStorage.setItem('ia-pratica-pendente', JSON.stringify(pacote)); }catch(e){}
