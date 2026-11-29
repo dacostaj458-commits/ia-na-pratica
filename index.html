@@ -165,6 +165,13 @@ summary::marker{color:var(--dourado-texto)}
 .leitura{border-top:1px solid var(--linha)}
 .leitura[open] summary{border-bottom:1px solid var(--linha)}
 .leitura pre{max-height:none}
+.exemplo-agente{max-width:880px;margin-top:24px;padding:clamp(16px,3vw,24px);background:var(--areia);border-radius:12px}
+.exemplo-agente h3{font-size:clamp(1.2rem,3vw,1.5rem)}
+.exemplo-agente dl{margin:14px 0}
+.exemplo-agente dl div{padding:10px 0;border-top:1px solid var(--linha)}
+.exemplo-agente dt{font-weight:700}
+.exemplo-agente dd,.exemplo-agente li{color:var(--texto)}
+.exemplo-agente ol{margin-top:6px;padding-inline-start:1.3em}
 @media(max-width:760px){
   .catalogo,.perguntas{grid-template-columns:1fr}
   .janela{padding:18px}
@@ -386,6 +393,20 @@ Comece agora pela primeira pergunta.</pre></details>
   <p class="rot">Módulo 5 · o mais completo</p>
   <h2>Diretor de IA: seu primeiro agente completo</h2>
   <p>Ele entende a sua rotina, escolhe a tarefa que mais devolve tempo e entrega o agente pronto: instruções, arquivos de contexto, testes, rotina, meta e o passo a passo para criar. Segue o Método MISSÃO.</p>
+  <aside class="exemplo-agente" aria-labelledby="titulo-exemplo-agente">
+    <h3 id="titulo-exemplo-agente">Exemplo no WhatsApp: “Oi, quanto custa?”</h3>
+    <dl>
+      <div><dt>A skill</dt><dd>Ensina o agente a entender o que o cliente precisa antes de falar de preço.</dd></div>
+      <div><dt>O agente especialista</dt><dd>Quando chega uma mensagem, pergunta qual produto o cliente procura e consulta o catálogo. Se pedirem um desconto fora da regra, chama a equipe.</dd></div>
+      <div><dt>O resultado para a empresa</dt><dd>A equipe recebe um resumo do pedido e consegue continuar o atendimento sem repetir as perguntas.</dd></div>
+    </dl>
+    <p><strong>Antes de copiar o prompt, pense em uma tarefa da sua empresa.</strong></p>
+    <ol>
+      <li>Qual tarefa você quer delegar?</li>
+      <li>O que o agente pode fazer sozinho?</li>
+      <li>Quando ele precisa chamar sua equipe?</li>
+    </ol>
+  </aside>
   <div class="caixa">
     <div class="acoes"><button class="primario" data-copiar="p-diretor">Copiar prompt</button><a class="abrir-ia" data-abrir="claude" data-alvo="p-diretor" href="#" target="_blank" rel="noopener">Abrir no Claude</a><a class="btn secundario" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT</a><a class="btn secundario" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir o Gemini</a></div>
     <details class="leitura"><summary>Ler prompt completo</summary><pre id="p-diretor">==================== INÍCIO DO PROMPT ====================
